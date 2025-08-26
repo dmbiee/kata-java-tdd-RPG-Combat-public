@@ -39,10 +39,28 @@ public class Character implements Entity {
     }
 
     public void dealDamage(int damage, Character target) {
+        if (this.equals(target)) {
+            return;
+        }
+        int compareLevel = this.lvl - target.lvl;
+
+        if (compareLevel >= 5) {
+            target.receiveDamage((int) (damage * 1.5));
+            return;
+        }
+
+        if (compareLevel <= -5) {
+            target.receiveDamage((int) (damage * 0.5));
+            return;
+        }
+
         target.receiveDamage(damage);
     }
 
     public void heal(int hp, Character player) {
+        if (!this.equals(player)) {
+            return;
+        }
         if (!player.getIsAlive()) {
             return;
         }
