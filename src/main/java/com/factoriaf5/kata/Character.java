@@ -7,12 +7,14 @@ public class Character implements Entity {
     private int hp;
     private boolean isAlive;
     private int lvl;
+    private int position;
 
     private static final int MAX_HP = 1000;
     private static final int DEATH_HP = 0;
     private static final int START_LVL = 1;
 
-    public Character() {
+    public Character(int position) {
+        this.position = position;
         this.hp = MAX_HP;
         this.lvl = START_LVL;
         this.isAlive = true;
@@ -69,6 +71,10 @@ public class Character implements Entity {
             return;
         }
         player.setHp(player.getHP() + hp);
+    }
+
+    public int getPosition() {
+        return position;
     }
 
     public int getLvl() {
