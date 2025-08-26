@@ -97,8 +97,60 @@ public class CharacterTest {
     }
 
     @Test
-    void testHeal() {
+    @Tag("task:2")
+    @DisplayName("The character can't deal damage to himself.")
+    void testDealDamage_When_CharacterIsAtacking_Himself() {
+        int damage = 500;
+        int expected = 1000;
 
+        character1.dealDamage(damage, character1);
+        int result = character1.getHP();
+
+        assertThat(result, is(equalTo(expected)));
     }
 
+    @Test
+    @Tag("task:2")
+    @DisplayName("The character can't heal to other character.")
+    void testHeal_When_CharacterIsHealing_OtherCharacter() {
+        int damage = 300;
+        int heal = 100;
+        int expected = 700;
+
+        character1.dealDamage(damage, character2);
+        character1.heal(heal, character2);
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
+    @Test
+    @Tag("task:2")
+    @DisplayName("The character who is damaged, should loose 500 + 50% hp.")
+    void testDealDamage_Character5lvlUp() {
+        int damage = 500;
+        int expected = 250;
+
+        character1.setLvl(10);
+        character2.setLvl(1);
+        character1.dealDamage(damage, character2);
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
+    @Test
+    @Tag("task:2")
+    @DisplayName("The character who is damaged, should loose 500 - 50% hp.")
+    void testDealDamage_Character5lvlDownp() {
+        int damage = 500;
+        int expected = 750;
+
+        character1.setLvl(1);
+        character2.setLvl(10);
+        character1.dealDamage(damage, character2);
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
 }
