@@ -17,8 +17,8 @@ public class CharacterTest {
 
     @BeforeEach
     void createCharacters() {
-        character1 = new Character();
-        character2 = new Character();
+        character1 = new Character(10);
+        character2 = new Character(10);
     }
 
     @Test
