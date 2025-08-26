@@ -33,6 +33,7 @@ public class Character implements Entity {
         if (damage > getHP()) {
             setHp(DEATH_HP);
             setAlive(false);
+            return;
         }
         setHp(getHP() - damage);
     }
