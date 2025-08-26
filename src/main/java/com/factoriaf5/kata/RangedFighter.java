@@ -2,7 +2,7 @@ package com.factoriaf5.kata;
 
 public class RangedFighter extends Character {
 
-    private static final int RANGE_ATTACK = 10;
+    private static final int RANGE_ATTACK = 20;
 
     public RangedFighter(int position) {
         super(position);
