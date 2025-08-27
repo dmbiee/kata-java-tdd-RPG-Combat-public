@@ -60,6 +60,10 @@ public class Character implements Entity {
         target.receiveDamage(damage);
     }
 
+    public void dealDamage(int damage, Props target) {
+        target.receiveDamage(damage);
+    }
+
     public void heal(int hp, Character player) {
         if (!(this.equals(player) || this.isTeammate(player))) {
             return;
