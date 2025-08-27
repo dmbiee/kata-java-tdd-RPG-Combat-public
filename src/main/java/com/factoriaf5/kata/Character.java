@@ -8,6 +8,7 @@ public class Character implements Entity {
     private boolean isAlive;
     private int lvl;
     private int position;
+    private Faction faction;
 
     private static final int MAX_HP = 1000;
     private static final int DEATH_HP = 0;
@@ -41,7 +42,7 @@ public class Character implements Entity {
     }
 
     public void dealDamage(int damage, Character target) {
-        if (this.equals(target)) {
+        if (this.equals(target) || this.isTeammate(target)) {
             return;
         }
         int compareLevel = this.lvl - target.lvl;
@@ -60,7 +61,7 @@ public class Character implements Entity {
     }
 
     public void heal(int hp, Character player) {
-        if (!this.equals(player)) {
+        if (!(this.equals(player) || this.isTeammate(player))) {
             return;
         }
         if (!player.getIsAlive()) {
@@ -71,6 +72,17 @@ public class Character implements Entity {
             return;
         }
         player.setHp(player.getHP() + hp);
+    }
+
+    public boolean isTeammate(Character target) {
+        if (this.getFaction() == null || target.getFaction() == null) {
+            return false;
+        }
+        return this.getFaction() == target.getFaction();
+    }
+
+    public Faction getFaction() {
+        return faction;
     }
 
     public int getPosition() {
@@ -91,5 +103,9 @@ public class Character implements Entity {
 
     public void setLvl(int lvl) {
         this.lvl = lvl;
+    }
+
+    public void setFaction(Faction faction) {
+        this.faction = faction;
     }
 }

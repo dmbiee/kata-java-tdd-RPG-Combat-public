@@ -5,6 +5,9 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -153,4 +156,74 @@ public class CharacterTest {
 
         assertThat(result, is(equalTo(expected)));
     }
+
+    @Test
+    @Tag("task:4")
+    @DisplayName("The character cant damage same faction.")
+    void testDealDamage_SameFaction() {
+        int damage = 100;
+        int expected = 1000;
+
+        character1.setFaction(Faction.Legion_Sun);
+        character2.setFaction(Faction.Legion_Sun);
+        character1.dealDamage(damage, character2);
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
+    @Test
+    @Tag("task:4")
+    @DisplayName("The character can damage different faction.")
+    void testDealDamage_DifferentFaction() {
+        int damage = 500;
+        int expected = 500;
+
+        character1.setFaction(Faction.Legion_Sun);
+        character2.setFaction(Faction.Shadows_Gray_Forest);
+        character1.dealDamage(damage, character2);
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
+    @Test
+    @Tag("task:4")
+    @DisplayName("The character cant heal different faction.")
+    void testHeal_DifferentFaction() {
+        int damage = 200;
+        int heal = 100;
+        int expected = 800;
+
+        character1.setFaction(Faction.Legion_Sun);
+        character2.setFaction(Faction.Shadows_Gray_Forest);
+
+        character1.dealDamage(damage, character2);
+        character1.heal(heal, character2);
+
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
+    @Test
+    @Tag("task:4")
+    @DisplayName("The character can heal different faction.")
+    void testHeal_SameFaction() {
+        int damage = 200;
+        int heal = 100;
+        int expected = 900;
+
+        character1.dealDamage(damage, character2);
+
+        character1.setFaction(Faction.Legion_Sun);
+        character2.setFaction(Faction.Legion_Sun);
+
+        character1.heal(heal, character2);
+
+        int result = character2.getHP();
+
+        assertThat(result, is(equalTo(expected)));
+    }
+
 }
