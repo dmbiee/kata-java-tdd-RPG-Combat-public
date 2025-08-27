@@ -1,5 +1,11 @@
 
-# Kata RPG Combat
+# ⚔️ Kata RPG Combat
+
+[![Java](https://img.shields.io/badge/Java-21-blue?logo=openjdk)](https://www.oracle.com/java/)
+[![JUnit](https://img.shields.io/badge/JUnit-5-green?logo=junit5)](https://junit.org/junit5/)
+[![Maven](https://img.shields.io/badge/Maven-3.9.6-red?logo=apachemaven)](https://maven.apache.org/)
+[![Coverage](https://img.shields.io/badge/Coverage-96%25-brightgreen?logo=codecov)](#)
+
 
 Background This is a fun kata that has the programmer building simple combat rules, as for a role-playing game (RPG). It is implemented as a sequence of iterations. The domain doesn't include a map kills or any other character sapart from their ability to damage and heal one another.
 
@@ -74,3 +80,7 @@ Retrospective
     - What have you learned? Any new technique or pattern? 
     - Share your design with others, and get feedback on different approaches.
 ```
+
+## TEST COVERAGE:
+
+<img alt="test coverage %" src="./assets/coverage.png" />
